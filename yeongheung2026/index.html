@@ -70,6 +70,7 @@ button,input,textarea{font:inherit;color:inherit}
 .card:active{transform:scale(.985)}
 .item.k-move .card{background:transparent;box-shadow:none;padding:12px 4px;cursor:default}
 .item.k-move .card .ttl{font-size:14px;color:var(--ink2);font-weight:500}
+.rail .go{display:block;font-size:10.5px;color:#9A9383;font-weight:600;margin-top:2px;white-space:nowrap;margin-right:-4px}
 .tag{font-size:11px;font-weight:700;color:var(--ink2);letter-spacing:.02em}
 .ttl{font-size:16px;font-weight:700;margin-top:2px;display:flex;align-items:center;gap:6px}
 .star{font-size:11px;font-weight:700;color:#C98A2B;background:#FBF1E0;padding:2px 7px;border-radius:99px}
@@ -144,7 +145,7 @@ textarea.field{resize:none;height:84px;font-size:14px}
   <div class="eyebrow">CHRISTMAS EVE · 영흥도</div>
   <h1>쩡과 미음,<br>바다 옆 하룻밤</h1>
   <p>12.24 목 – 12.25 금 · 대부도·선재도 지나 영흥도로</p>
-  <div class="stay"><span>🏡 미음펜션</span><span>입실 15:00 → 17:50쯤</span><span>퇴실 11:00</span></div>
+  <div class="stay"><span>🏡 미음펜션</span><span>입실 15:00 → 18:00쯤</span><span>퇴실 11:00</span></div>
 </header>
 
 <!-- 일정 -->
@@ -164,7 +165,7 @@ textarea.field{resize:none;height:84px;font-size:14px}
     <h3>미음펜션</h3>
     <div class="kv"><span>주소</span><span>인천 옹진군 영흥면<br>영흥북로456번길 14</span></div>
     <div class="kv"><span>입실 / 퇴실</span><span>15:00 / 11:00</span></div>
-    <div class="kv"><span>도착 약속</span><span>17:50쯤 (해 지고 들어가요)</span></div>
+    <div class="kv"><span>도착 약속</span><span>18:00쯤 (해 지고 들어가요)</span></div>
     <div class="kv"><span>바비큐</span><span>별도 (약 15,000원) · 미리 요청</span></div>
     <div class="btns"><a class="btn map" href="https://map.kakao.com/link/search/%EB%AF%B8%EC%9D%8C%ED%8E%9C%EC%85%98%20%EC%98%81%ED%9D%A5" target="_blank" rel="noopener">카카오맵에서 보기</a></div>
   </div>
@@ -236,35 +237,35 @@ const P=id=>'https://place.map.kakao.com/'+id;
 const PLAN = {
  d1:[
   {id:'a1',t:'08:30',k:'move',title:'집에서 출발',sub:'화성 서신면 쪽으로'},
-  {id:'a4',t:'10:30',k:'food',tag:'점심',title:'매화불낙지볶음',r:4.3,q:'매화불낙지볶음',url:'https://kko.to/y-IPzpvX2o',
+  {id:'a4',stay:'1시간',t:'10:30',k:'food',tag:'점심',title:'매화불낙지볶음',r:4.3,q:'매화불낙지볶음',url:'https://kko.to/y-IPzpvX2o',
    sub:'경기 화성시 만세구 서신면 싸리재길 29 1층 (서신면 매화리)',
    note:'이른 점심으로 든든하게. 여기서 전곡항·대부도까지 금방이에요.',
    alts:[{title:'은미네칼국수',r:4.7,url:P(2737147),sub:'대부도 · 바지락칼국수 (리뷰 129)'},
          {title:'밀알칼국수',r:4.5,url:P(15599425),sub:'대부도 · 칼국수 (리뷰 60)'},
          {title:'유가네칼국수',r:4.3,url:P(927790968),sub:'대부도 · 칼국수 (리뷰 141)'}]},
-  {id:'a5',t:'12:00',k:'spot',tag:'바닷길',title:'탄도항 · 누에섬',r:4.7,url:P(714266325),
+  {id:'a5',go:'차로 12분',stay:'1시간 40분',t:'12:00',k:'spot',tag:'바닷길',title:'탄도항 · 누에섬',r:4.7,url:P(714266325),
    sub:'풍력발전기 세 개와 바다로 난 길',
    note:'누에섬 바닷길은 썰물 때만 열려요 → 물때 확인.\n물이 차 있으면 탄도항 방파제에서 사진만 찍고 이동.',
    alts:[{title:'전곡항 마리나',r:4.1,url:P(10734494),sub:'요트 정박지 · 다리 건너 바로'}]},
-  {id:'a2',t:'14:00',k:'spot',tag:'잠깐 쉬어가기',title:'바다향기수목원',r:4.2,url:'https://kko.to/5yRnvSrzH6',
+  {id:'a2',go:'차로 6분',stay:'1시간 20분',t:'14:00',k:'spot',tag:'잠깐 쉬어가기',title:'바다향기수목원',r:4.2,url:'https://kko.to/5yRnvSrzH6',
    sub:'경기 안산시 단원구 대부황금로 399 (선감동)',
    note:'무료 · 월요일 휴원 (24일 목요일은 OK)\n언덕 위 전망대에서 대부도 바다가 내려다보여요.',
    alts:[{title:'시화나래조력공원',r:4.5,url:P(1829029160),sub:'방조제 위 공원 · 달전망대'}]},
-  {id:'a6',t:'15:50',k:'cafe',tag:'카페',title:'뻘다방',r:4.1,url:P(1849914946),
+  {id:'a6',go:'차로 20분',stay:'1시간',t:'15:50',k:'cafe',tag:'카페',title:'뻘다방',r:4.1,url:P(1849914946),
    sub:'선재도 바다 앞 쿠바 감성 로스터리',
    note:'대표 메뉴 모히또, 커피·빵도 좋아요. 예약 없이 현장 대기.\n화요일 휴무 (24일 목요일은 OK)',
    alts:[{title:'커피아마마스',r:4.9,url:P(18769653),sub:'선재도 · 커피 맛집 (리뷰 25)'},
          {title:'선재리커피집',r:4.4,url:P(139163010),sub:'선재대교 앞 · (리뷰 34)'}]},
-  {id:'a9',t:'16:50',k:'spot',tag:'노을 · 일몰 17:20',title:'목섬',r:4.7,url:P(8344836),
+  {id:'a9',go:'걸어서 1분',stay:'해 질 때까지',t:'16:50',k:'spot',tag:'노을 · 일몰 17:20',title:'목섬',r:4.7,url:P(8344836),
    sub:'뻘다방 바로 앞 · 바다 위로 지는 해',
    note:'뻘다방에서 걸어서 바로. 17:00부터 하늘이 물들기 시작해요.\n썰물이면 모래길 따라 섬까지, 밀물이면 해변에서.\n해 지고 나면 금방 추워져요 — 담요나 핫팩 챙기기.',
    alts:[{title:'그리고카페 (오션뷰 루프탑)',r:4.6,url:P(1822978484),sub:'영흥도 장경리 쪽 · 서쪽 바다 정면 · 따뜻하게 실내에서'},
          {title:'측도',r:4.5,url:P(8117251),sub:'선재도 옆 작은 섬 · 물때 맞아야 들어가요'}]},
-  {id:'a7',t:'17:30',k:'food',tag:'장보기',title:'영흥주안닭강정',r:4.6,url:'https://kko.to/vqDz1fMGG4',
+  {id:'a7',go:'차로 5분',stay:'포장 15분',t:'17:30',k:'food',tag:'장보기',title:'영흥주안닭강정',r:4.6,url:'https://kko.to/vqDz1fMGG4',
    sub:'인천 옹진군 영흥면 선재로 338 1층 1호 (영흥면 선재리)',
-   note:'목섬에서 차로 몇 분. 저녁 바비큐 곁들일 닭강정 포장.',
+   note:'저녁 바비큐 곁들일 닭강정 포장.\n노을 보면서 미리 전화 주문해 두면 기다리지 않아요.',
    alts:[{title:'이백분조개구이',r:4.6,url:P(1848629535),sub:'진두항 영흥수협회센터 · 조개구이 (리뷰 51)'}]},
-  {id:'a8',t:'17:50',k:'stay',tag:'체크인',title:'미음펜션',r:5.0,url:P(317687458),
+  {id:'a8',go:'차로 9분',t:'18:00',k:'stay',tag:'체크인',title:'미음펜션',r:5.0,url:P(317687458),
    sub:'한옥 감성 · 넓은 마당',
    note:'늦게 와달라고 하셔서 해 지고 들어가요.\n짐 풀고 바비큐 시간 말씀드리기.',alts:[]},
   {id:'a10',t:'18:30',k:'food',tag:'저녁',title:'크리스마스 이브 바비큐',url:P(317687458),
@@ -272,19 +273,19 @@ const PLAN = {
    note:'케이크는 출발 전에 미리 사두면 좋아요 🎄',alts:[]}
  ],
  d2:[
-  {id:'b1',t:'08:30',k:'spot',tag:'아침 산책',title:'십리포해수욕장',r:4.0,url:P(20204372),
+  {id:'b1',go:'차로 2분',stay:'40분',t:'08:30',k:'spot',tag:'아침 산책',title:'십리포해수욕장',r:4.0,url:P(20204372),
    sub:'소사나무 군락 · 조용한 겨울 바다',
    note:'펜션에서 가까워요. 아침 바다 한 바퀴.',
    alts:[{title:'고양이역',r:4.3,url:P(569837848),sub:'영흥도 카페 · 아침 커피 (리뷰 99)'}]},
   {id:'b2',t:'11:00',k:'stay',tag:'체크아웃',title:'미음펜션 퇴실',url:P(317687458),sub:'',alts:[]},
-  {id:'b3',t:'11:30',k:'food',tag:'점심',title:'길마칼국수',r:4.1,url:P(809627884),
+  {id:'b3',go:'차로 5분',stay:'1시간',t:'11:30',k:'food',tag:'점심',title:'길마칼국수',r:4.1,url:P(809627884),
    sub:'영흥도 · 칼국수 (리뷰 68)',
    note:'섬 나가는 길목이라 동선이 편해요.',
    alts:[{title:'만나뜨락',r:4.6,url:P(1717950533),sub:'영흥도 · 한식 (리뷰 28)'},
          {title:'오성횟집',r:4.9,url:P(10628158),sub:'영흥도 · 회 (리뷰 20)'},
          {title:'이백분조개구이',r:4.6,url:P(1848629535),sub:'진두항 · 조개구이 (리뷰 51)'}]},
-  {id:'b4',t:'13:00',k:'move',title:'영흥대교 → 선재도 → 대부도',sub:'바다 위 다리 세 번'},
-  {id:'b5',t:'13:30',k:'spot',tag:'산책',title:'구봉도 낙조전망대',r:4.2,url:P(19174864),
+  {id:'b4',t:'12:40',k:'move',title:'영흥대교 → 선재도 → 대부도',sub:'바다 위 다리 세 번 · 연휴라 막히면 +15분'},
+  {id:'b5',go:'차로 35분',stay:'1시간 30분',t:'13:20',k:'spot',tag:'산책',title:'구봉도 낙조전망대',r:4.2,url:P(19174864),
    sub:'대부해솔길 1코스 · 바다 위 데크길',
    note:'주차장에서 왕복 1시간 남짓. 개미허리 아치교 건너 끝까지 걸으면 바다가 탁 트여요.\n바람이 세니 목도리 필수.',
    alts:[{title:'시화나래조력공원',r:4.5,url:P(1829029160),sub:'귀가길 방조제 위 공원'},
@@ -372,9 +373,10 @@ function render(){
   $('#list').innerHTML=list.map(it=>{
     if(it.k==='move')return `<div class="item k-move"><div class="rail"><b>${it.t}</b></div><span class="dot"></span>
       <div class="card"><div class="ttl">${esc(it.title)}</div>${it.sub?`<div class="sub">${esc(it.sub)}</div>`:''}</div></div>`;
-    return `<div class="item k-${it.k}${it.id===nid?' now':''}"><div class="rail"><b>${it.t}</b></div><span class="dot"></span>
+    const leg=(it.go&&!it.mine)?`<small class="go">${it.go.startsWith('걸어')?'🚶':'🚗'}${it.go.replace(/^(차로|걸어서) /,'')}</small>`:'';
+    return `<div class="item k-${it.k}${it.id===nid?' now':''}"><div class="rail"><b>${it.t}</b>${leg}</div><span class="dot"></span>
     <div class="card" data-id="${it.id}">
-      <div class="tag">${esc(it.tag||'')}${it.id===nid?' · 지금':''}</div>
+      <div class="tag">${esc(it.tag||'')}${(it.stay&&!it.mine)?` · ${it.stay}`:''}${it.id===nid?' · 지금':''}</div>
       <div class="ttl">${esc(it.title)}${it.r?`<span class="star">★ ${it.r.toFixed(1)}</span>`:''}${it.mine?'<span class="mine">바꾼 곳</span>':''}</div>
       ${it.sub?`<div class="sub">${esc(it.sub)}</div>`:''}
       <div class="more">
