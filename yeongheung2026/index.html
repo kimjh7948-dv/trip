@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1C2433">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="미음 1박">
+<title>쩡과 미음, 1박 · 12.24–25</title>
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' fill='%231C2433'/%3E%3Ccircle cx='90' cy='78' r='30' fill='%23E9B872'/%3E%3Cpath d='M20 130 Q90 100 160 130 L160 180 L20 180Z' fill='%23324A5F'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap">
+<style>
+:root{
+  --night:#1C2433; --night2:#2A3550; --gold:#E9B872; --gold-soft:#F6E3C2;
+  --pine:#3E6B5A; --bg:#F5F0E8; --card:#FFFFFF; --ink:#232833; --ink2:#6B7080;
+  --line:#ECE5D9; --r:20px;
+  --safe-b:env(safe-area-inset-bottom,0px); --safe-t:env(safe-area-inset-top,0px);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--bg)}
+body{font-family:"Pretendard Variable",Pretendard,-apple-system,system-ui,sans-serif;color:var(--ink);
+  font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:calc(84px + var(--safe-b))}
+button,input,textarea{font:inherit;color:inherit}
+.serif{font-family:"Gowun Batang",serif}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;color:#fff;
+  background:radial-gradient(120% 80% at 80% 0%,#3B4A6B 0%,var(--night) 60%);
+  padding:calc(28px + var(--safe-t)) 24px 30px;border-radius:0 0 32px 32px}
+.hero .snow{position:absolute;inset:0;pointer-events:none}
+.hero .snow i{position:absolute;top:-10px;width:4px;height:4px;border-radius:50%;background:#fff;opacity:.55;
+  animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(260px)}}
+@media (prefers-reduced-motion:reduce){.hero .snow{display:none}}
+.eyebrow{font-size:12px;letter-spacing:.18em;color:var(--gold);font-weight:600}
+.hero h1{font-family:"Gowun Batang",serif;font-size:30px;font-weight:700;margin-top:10px;line-height:1.25}
+.hero p{color:#C8CEDD;font-size:14px;margin-top:8px}
+.dday{position:absolute;right:20px;top:calc(24px + var(--safe-t));background:rgba(233,184,114,.16);
+  border:1px solid rgba(233,184,114,.4);color:var(--gold);font-weight:700;font-size:13px;padding:6px 12px;border-radius:99px}
+.stay{margin-top:18px;display:flex;gap:8px;flex-wrap:wrap}
+.stay span{font-size:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);
+  padding:6px 11px;border-radius:99px;color:#E3E7F0}
+
+/* Day switch */
+.switch{position:sticky;top:0;z-index:20;padding:12px 20px;background:linear-gradient(var(--bg) 75%,rgba(245,240,232,0))}
+.seg{display:flex;background:#E9E2D6;border-radius:16px;padding:4px}
+.seg button{flex:1;border:0;background:none;padding:10px 0;border-radius:12px;font-weight:700;font-size:14px;color:var(--ink2);cursor:pointer;transition:.2s}
+.seg button small{display:block;font-weight:500;font-size:11px;opacity:.75}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.06)}
+
+/* Timeline */
+.list{padding:4px 20px 8px;position:relative}
+.item{display:flex;gap:14px;position:relative}
+.rail{width:46px;flex:0 0 46px;text-align:right;padding-top:16px}
+.rail b{font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
+.item::before{content:"";position:absolute;left:58px;top:0;bottom:0;width:1.5px;background:var(--line)}
+.item:first-child::before{top:22px}.item:last-child::before{bottom:calc(100% - 22px)}
+.dot{position:absolute;left:53px;top:20px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2.5px solid #C9BFAF;z-index:1}
+.item.k-food .dot{border-color:#D9824B}.item.k-cafe .dot{border-color:#A9825C}
+.item.k-stay .dot{border-color:var(--pine);background:var(--pine)}.item.k-spot .dot{border-color:#5E7DA8}
+.item.now .dot{border-color:var(--gold);background:var(--gold);box-shadow:0 0 0 6px rgba(233,184,114,.25)}
+.card{flex:1;margin:6px 0 6px 12px;background:var(--card);border-radius:var(--r);padding:14px 16px;
+  box-shadow:0 1px 2px rgba(30,30,40,.04),0 4px 14px rgba(30,30,40,.04);cursor:pointer;transition:transform .15s}
+.card:active{transform:scale(.985)}
+.item.k-move .card{background:transparent;box-shadow:none;padding:12px 4px;cursor:default}
+.item.k-move .card .ttl{font-size:14px;color:var(--ink2);font-weight:500}
+.tag{font-size:11px;font-weight:700;color:var(--ink2);letter-spacing:.02em}
+.ttl{font-size:16px;font-weight:700;margin-top:2px;display:flex;align-items:center;gap:6px}
+.ttl .mine{font-size:10px;font-weight:700;color:var(--pine);background:#E6EFEA;padding:2px 7px;border-radius:99px}
+.sub{font-size:13px;color:var(--ink2);margin-top:3px}
+.more{display:none;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+.card.open .more{display:block}
+.note{font-size:13px;color:#4C5263;white-space:pre-line}
+.btns{display:flex;gap:8px;margin-top:12px}
+.btn{flex:1;border:0;border-radius:12px;padding:11px 0;font-weight:700;font-size:13px;cursor:pointer;text-align:center;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn.map{background:#FEE500;color:#191600}
+.btn.alt{background:#F1ECE3;color:var(--ink)}
+.btn.dark{background:var(--night);color:#fff}
+.btn.ghost{background:none;color:var(--ink2);border:1px solid var(--line)}
+
+/* Info pane */
+.pane{display:none}.pane.on{display:block}
+.sec{margin:8px 20px 14px;background:#fff;border-radius:var(--r);padding:18px}
+.sec h3{font-family:"Gowun Batang",serif;font-size:18px;margin-bottom:10px}
+.kv{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px;gap:12px}
+.kv:last-child{border:0}.kv span:first-child{color:var(--ink2);flex:0 0 auto}.kv span:last-child{text-align:right}
+.chk{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer;font-size:14px}
+.chk:last-child{border:0}
+.chk i{width:22px;height:22px;border-radius:7px;border:2px solid #D6CDBE;flex:0 0 22px;display:grid;place-items:center;transition:.15s}
+.chk.on i{background:var(--pine);border-color:var(--pine)}
+.chk.on i::after{content:"";width:6px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.chk.on span{color:var(--ink2);text-decoration:line-through}
+.tip{font-size:13px;color:var(--ink2);line-height:1.6}
+.tip b{color:var(--ink)}
+.os{display:flex;gap:8px;margin-top:10px}
+.os div{flex:1;background:var(--bg);border-radius:14px;padding:12px;font-size:12.5px;color:#4C5263}
+.os div b{display:block;font-size:13px;color:var(--ink);margin-bottom:4px}
+
+/* Bottom bar */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-top:1px solid var(--line);display:flex;padding:8px 12px calc(8px + var(--safe-b))}
+.bar button{flex:1;border:0;background:none;padding:6px 0;font-size:11px;font-weight:600;color:#9A9EA8;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px}
+.bar button svg{width:22px;height:22px}
+.bar button.on{color:var(--night)}
+
+/* Sheet */
+.dim{position:fixed;inset:0;background:rgba(20,22,30,.4);opacity:0;pointer-events:none;transition:.25s;z-index:40}
+.dim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;border-radius:24px 24px 0 0;
+  padding:10px 20px calc(20px + var(--safe-b));transform:translateY(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);max-height:88vh;overflow-y:auto}
+.sheet.on{transform:none}
+.grab{width:40px;height:5px;border-radius:9px;background:#E2DCD0;margin:0 auto 14px}
+.sheet h4{font-family:"Gowun Batang",serif;font-size:19px}
+.sheet .hint{font-size:12.5px;color:var(--ink2);margin-top:4px}
+.lbl{font-size:12px;font-weight:700;color:var(--ink2);margin:16px 0 8px}
+.chips{display:flex;flex-direction:column;gap:8px}
+.chip{border:1.5px solid var(--line);border-radius:14px;padding:11px 14px;background:#fff;text-align:left;cursor:pointer}
+.chip b{font-size:14px;display:block}.chip small{font-size:12px;color:var(--ink2)}
+.chip.sel{border-color:var(--night);background:#F7F5F0}
+.field{width:100%;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;background:#FBF9F5;font-size:16px;outline:none}
+.field:focus{border-color:var(--night);background:#fff}
+textarea.field{resize:none;height:84px;font-size:14px}
+.row{display:flex;gap:8px}
+.parsed{font-size:12px;color:var(--pine);margin-top:6px;min-height:16px}
+.toast{position:fixed;left:50%;bottom:calc(96px + var(--safe-b));transform:translate(-50%,20px);background:var(--night);color:#fff;
+  font-size:13px;padding:10px 16px;border-radius:99px;opacity:0;transition:.25s;z-index:60;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.foot{text-align:center;font-size:12px;color:#A9A398;padding:10px 20px 20px}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="snow" id="snow"></div>
+  <div class="dday" id="dday">D-?</div>
+  <div class="eyebrow">CHRISTMAS EVE · 영흥도</div>
+  <h1>쩡과 미음,<br>바다 옆 하룻밤</h1>
+  <p>12.24 목 – 12.25 금 · 대부도·선재도 지나 영흥도로</p>
+  <div class="stay"><span>🏡 미음펜션</span><span>입실 15:00 → 16:30쯤</span><span>퇴실 11:00</span></div>
+</header>
+
+<!-- 일정 -->
+<section class="pane on" id="p-plan">
+  <div class="switch"><div class="seg" id="seg">
+    <button data-d="d1" class="on">첫째 날<small>12.24 목</small></button>
+    <button data-d="d2">둘째 날<small>12.25 금</small></button>
+  </div></div>
+  <div class="list" id="list"></div>
+  <div class="foot">카드를 누르면 지도·교체 버튼이 나와요</div>
+</section>
+
+<!-- 정보 -->
+<section class="pane" id="p-info">
+  <div style="height:16px"></div>
+  <div class="sec">
+    <h3>미음펜션</h3>
+    <div class="kv"><span>주소</span><span>인천 옹진군 영흥면<br>영흥북로456번길 14</span></div>
+    <div class="kv"><span>입실 / 퇴실</span><span>15:00 / 11:00</span></div>
+    <div class="kv"><span>도착 약속</span><span>16:30 전후 (늦게 와달라고 하심)</span></div>
+    <div class="kv"><span>바비큐</span><span>별도 (약 15,000원) · 미리 요청</span></div>
+    <div class="btns"><a class="btn map" href="https://map.kakao.com/link/search/%EB%AF%B8%EC%9D%8C%ED%8E%9C%EC%85%98%20%EC%98%81%ED%9D%A5" target="_blank" rel="noopener">카카오맵에서 보기</a></div>
+  </div>
+  <div class="sec">
+    <h3>챙길 것</h3>
+    <div id="checks"></div>
+  </div>
+  <div class="sec">
+    <h3>알아두면 좋은 것</h3>
+    <p class="tip">· <b>물때</b> — 누에섬·목섬 바닷길은 썰물 때만 열려요. 출발 전 물때표를 확인하세요.<br>
+    · <b>일몰</b> — 12월 24일 인천 일몰은 17시 20분쯤이에요. 체크인 후 바로 마당이나 해변으로.<br>
+    · <b>귀가 정체</b> — 크리스마스 당일 오후에는 시화방조제 정체가 심해요. 늦어도 15시 전 출발을 권해요.<br>
+    · <b>영업시간</b> — 블로그·소개 사이트 기준이라, 출발 전 카카오맵에서 한 번 더 확인하세요.</p>
+    <div class="btns"><a class="btn alt" href="https://www.badatime.com" target="_blank" rel="noopener">물때표 보기 (바다타임)</a></div>
+  </div>
+  <div class="sec">
+    <h3>앱처럼 쓰기</h3>
+    <p class="tip">홈 화면에 추가하면 주소창 없이 앱처럼 열려요.</p>
+    <div class="os">
+      <div><b>안드로이드 · 크롬</b>오른쪽 위 ⋮ → <br>‘홈 화면에 추가’</div>
+      <div><b>아이폰 · 사파리</b>아래 공유 버튼 → <br>‘홈 화면에 추가’</div>
+    </div>
+    <div class="btns">
+      <button class="btn dark" id="shareBtn">바꾼 일정 쩡에게 보내기</button>
+    </div>
+    <div class="btns"><button class="btn ghost" id="resetAll">모든 교체 되돌리기</button></div>
+    <p class="tip" style="margin-top:10px">바꾼 일정은 이 폰에 저장돼요. 보내기를 누르면 바뀐 내용이 담긴 링크가 만들어지고, 카카오톡으로 보내면 쩡 폰에서도 같은 일정으로 열려요.</p>
+  </div>
+</section>
+
+<nav class="bar">
+  <button class="on" data-p="p-plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>일정</button>
+  <button data-p="p-info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 11l8-6 8 6v8a1 1 0 0 1-1 1h-5v-5h-4v5H5a1 1 0 0 1-1-1z"/></svg>숙소·준비</button>
+</nav>
+
+<div class="dim" id="dim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true">
+  <div class="grab"></div>
+  <h4 id="shTitle">일정 바꾸기</h4>
+  <p class="hint" id="shHint"></p>
+
+  <div id="altWrap"><div class="lbl">이런 곳은 어때요</div><div class="chips" id="alts"></div></div>
+
+  <div class="lbl">카카오맵에서 찾은 곳 붙여넣기</div>
+  <textarea class="field" id="paste" placeholder="카카오맵 → 장소 → 공유 → ‘링크 복사’ 후 여기 길게 눌러 붙여넣기"></textarea>
+  <div class="parsed" id="parsed"></div>
+
+  <div class="lbl">이름 · 시간</div>
+  <div class="row">
+    <input class="field" id="fName" placeholder="장소 이름" style="flex:1">
+    <input class="field" id="fTime" type="time" style="flex:0 0 118px">
+  </div>
+  <div class="lbl">메모</div>
+  <input class="field" id="fNote" placeholder="예: 창가 자리, 모히또 꼭">
+
+  <div class="btns" style="margin-top:18px">
+    <button class="btn ghost" id="shReset">원래대로</button>
+    <button class="btn dark" id="shSave" style="flex:2">이걸로 바꾸기</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const K = q => 'https://map.kakao.com/link/search/' + encodeURIComponent(q);
+
+const PLAN = {
+ d1:[
+  {id:'a1',t:'08:30',k:'move',title:'집에서 출발',sub:'시화방조제 방향으로'},
+  {id:'a2',t:'10:00',k:'spot',tag:'잠깐 쉬어가기',title:'시화나래휴게소 · 달전망대',q:'시화나래휴게소',
+   sub:'방조제 위 75m 전망대, 바다 한가운데 커피 한 잔',
+   note:'전망대 10:00–20:00 (정비로 휴관할 때가 있어요)\n화장실 들르고 커피 사서 출발하기 좋아요.',
+   alts:[{title:'시화나래 조력공원',q:'시화나래조력공원',sub:'휴게소 옆 산책·포토존'}]},
+  {id:'a3',t:'10:50',k:'spot',tag:'산책',title:'구봉도 낙조전망대',q:'구봉도 낙조전망대',
+   sub:'대부해솔길 1코스 · 바다 위 데크길',
+   note:'주차장에서 왕복 1시간 남짓. 개미허리 아치교 건너 끝까지 걸으면 바다가 탁 트여요.\n바람이 세니 목도리 필수.',
+   alts:[{title:'바다향기수목원',q:'바다향기수목원',sub:'무료 · 월요일 휴원 · 겨울 온실'},
+         {title:'방아머리해변',q:'방아머리해수욕장',sub:'대부도 들어서자마자, 가볍게'}]},
+  {id:'a4',t:'12:10',k:'food',tag:'점심',title:'포도밭할머니칼국수 대부도본점',q:'포도밭할머니칼국수 대부도본점',
+   sub:'통바지락 칼국수 · 대부도의 대표 맛',
+   note:'10:00–20:00 (마지막 주문 19:30)\n점심 피크 전에 도착하면 대기가 짧아요.',
+   alts:[{title:'삐쭉이 백합칼국수 대부본점',q:'삐쭉이백합칼국수 대부본점',sub:'백합으로 우린 국물 · 주차 넓음'},
+         {title:'대부도손칼국수',q:'대부도손칼국수',sub:'바지락손칼국수 · 10:00–19:40'},
+         {title:'대부도맛집풍경',q:'대부도맛집풍경',sub:'깐바지락 칼국수 · 반찬이 정갈'}]},
+  {id:'a5',t:'13:40',k:'spot',tag:'바닷길',title:'탄도항 · 누에섬',q:'탄도항',
+   sub:'풍력발전기 세 개와 바다로 난 길',
+   note:'누에섬 바닷길은 썰물 때만 열려요 → 물때 확인.\n물이 차 있으면 탄도항 방파제에서 사진만 찍고 이동.',
+   alts:[{title:'전곡항 마리나',q:'전곡항',sub:'요트 정박지 · 다리 건너 바로'}]},
+  {id:'a6',t:'14:50',k:'cafe',tag:'카페',title:'뻘다방',q:'뻘다방 선재도',
+   sub:'선재도 바다 앞 쿠바 감성 로스터리',
+   note:'대표 메뉴 모히또, 커피·빵도 좋아요. 예약 없이 현장 대기.\n화요일 휴무 (24일 목요일은 OK)\n물때 맞으면 바로 앞 목섬까지 걸어가 보기.',
+   alts:[{title:'목섬',q:'선재도 목섬',sub:'모래길로 이어진 작은 섬 · 물때 확인'}]},
+  {id:'a7',t:'15:50',k:'food',tag:'장보기',title:'영흥수협 수산물직판장',q:'영흥수협수산물직판장',
+   sub:'진두항 · 저녁 바비큐용 조개·회 사기',
+   note:'월요일 휴무 · 무료 주차\n조개·새우·굴 사가서 펜션 바비큐로. 회 떠가도 좋아요.',
+   alts:[{title:'한국수산 조개구이 인천영흥도점',q:'한국수산 조개구이 영흥',sub:'아예 여기서 조개구이 저녁'}]},
+  {id:'a8',t:'16:30',k:'stay',tag:'체크인',title:'미음펜션',q:'미음펜션 영흥',
+   sub:'한옥 감성 · 넓은 마당',
+   note:'늦게 와달라고 하셔서 16:30쯤 도착.\n짐 풀고 바비큐 시간 말씀드리기.',alts:[]},
+  {id:'a9',t:'17:20',k:'spot',tag:'노을',title:'영흥도 해넘이',q:'장경리해수욕장',
+   sub:'펜션 마당에서, 혹은 장경리 해변까지 5분',
+   note:'오늘 일몰 17:20 무렵. 서해 노을이 가장 예쁜 시간.',
+   alts:[{title:'십리포해수욕장',q:'십리포해수욕장',sub:'소사나무 숲 해변'}]},
+  {id:'a10',t:'18:30',k:'food',tag:'저녁',title:'크리스마스 이브 바비큐',q:'미음펜션 영흥',
+   sub:'직판장에서 산 조개·새우 구이',
+   note:'케이크는 출발 전에 미리 사두면 좋아요 🎄',alts:[]}
+ ],
+ d2:[
+  {id:'b1',t:'08:30',k:'spot',tag:'아침 산책',title:'십리포해수욕장',q:'십리포해수욕장',
+   sub:'소사나무 군락 · 조용한 겨울 바다',
+   note:'펜션에서 차로 10분 안쪽. 아침 바다 한 바퀴.',
+   alts:[{title:'영흥도 용담리 해변',q:'용담리해수욕장',sub:'더 한적한 해변'}]},
+  {id:'b2',t:'11:00',k:'stay',tag:'체크아웃',title:'미음펜션 퇴실',q:'미음펜션 영흥',sub:'',alts:[]},
+  {id:'b3',t:'11:30',k:'food',tag:'점심',title:'하늘가든1994',q:'하늘가든 영흥도',
+   sub:'백년가게 · 바지락 고추장찌개',
+   note:'영흥도 바지락과 집 고추장으로 끓인 칼칼한 찌개.\n☎ 032-886-3916 (휴무 확인)',
+   alts:[{title:'장경리칼국수',q:'장경리칼국수',sub:'장경리 해변 앞 바지락칼국수'},
+         {title:'본토칼국수',q:'본토칼국수 영흥',sub:'바다향 진한 칼국수'},
+         {title:'장경리 한방통닭',q:'장경리 한방통닭',sub:'해변 앞 통닭 · 색다르게'}]},
+  {id:'b4',t:'13:00',k:'move',title:'영흥대교 → 선재도 → 대부도',sub:'바다 위 다리 세 번'},
+  {id:'b5',t:'13:30',k:'spot',tag:'산책',title:'바다향기수목원',q:'바다향기수목원',
+   sub:'대부도 · 무료 · 언덕 위 바다 전망',
+   note:'월요일 휴원 (25일 금요일은 OK, 공휴일 운영 확인).\n천천히 한 바퀴 1시간.',
+   alts:[{title:'구봉도 낙조전망대',q:'구봉도 낙조전망대',sub:'어제 못 갔다면'},
+         {title:'시화나래휴게소 달전망대',q:'시화나래휴게소',sub:'귀가길 마지막 바다'}]},
+  {id:'b6',t:'14:40',k:'move',title:'집으로',sub:'크리스마스 오후 정체 전에 출발'}
+ ]
+};
+
+const CHECKS=['크리스마스 케이크','바비큐 시간 펜션에 미리 말하기','목도리 · 장갑 · 핫팩','보조배터리','물때표 확인','고기·조개 담을 아이스백','와인 or 따뜻한 음료'];
+
+/* ---- state ---- */
+const LS='mium2612.v1';
+let S={o:{},c:{}};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem(LS)||'{}'))}catch(e){}
+const save=()=>localStorage.setItem(LS,JSON.stringify(S));
+
+// 공유 링크로 열렸을 때
+(function(){
+  const m=location.hash.match(/#s=(.+)/);
+  if(!m)return;
+  try{
+    const o=JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/-/g,'+').replace(/_/g,'/')))));
+    S.o=o||{};save();
+    history.replaceState(null,'',location.pathname+location.search);
+    setTimeout(()=>toast('공유받은 일정을 불러왔어요'),400);
+  }catch(e){}
+})();
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let day=(()=>{const n=new Date();return (n.getMonth()===11&&n.getDate()===25)?'d2':'d1'})();
+
+function view(it){
+  const o=S.o[it.id];
+  if(!o)return Object.assign({},it,{link:K(it.q||it.title)});
+  return Object.assign({},it,{title:o.title,sub:o.sub||'',note:o.note||'',t:o.t||it.t,link:o.url||K(o.q||o.title),mine:true});
+}
+
+function nowId(list){
+  const n=new Date(),d=n.getDate();
+  if(n.getFullYear()!==2026||n.getMonth()!==11)return null;
+  if((day==='d1'&&d!==24)||(day==='d2'&&d!==25))return null;
+  const mins=n.getHours()*60+n.getMinutes();let cur=null;
+  for(const it of list){const [h,m]=it.t.split(':').map(Number);if(h*60+m<=mins)cur=it.id}
+  return cur||list[0].id;
+}
+
+function render(){
+  document.querySelectorAll('#seg button').forEach(b=>b.classList.toggle('on',b.dataset.d===day));
+  const list=PLAN[day].map(view).sort((a,b)=>a.t.localeCompare(b.t));
+  const nid=nowId(list);
+  $('#list').innerHTML=list.map(it=>{
+    if(it.k==='move')return `<div class="item k-move"><div class="rail"><b>${it.t}</b></div><span class="dot"></span>
+      <div class="card"><div class="ttl">${esc(it.title)}</div>${it.sub?`<div class="sub">${esc(it.sub)}</div>`:''}</div></div>`;
+    return `<div class="item k-${it.k}${it.id===nid?' now':''}"><div class="rail"><b>${it.t}</b></div><span class="dot"></span>
+    <div class="card" data-id="${it.id}">
+      <div class="tag">${esc(it.tag||'')}${it.id===nid?' · 지금':''}</div>
+      <div class="ttl">${esc(it.title)}${it.mine?'<span class="mine">바꾼 곳</span>':''}</div>
+      ${it.sub?`<div class="sub">${esc(it.sub)}</div>`:''}
+      <div class="more">
+        ${it.note?`<div class="note">${esc(it.note)}</div>`:''}
+        <div class="btns">
+          <a class="btn map" href="${esc(it.link)}" target="_blank" rel="noopener">카카오맵</a>
+          <button class="btn alt" data-edit="${it.id}">교체하기</button>
+        </div>
+      </div>
+    </div></div>`;
+  }).join('');
+}
+
+$('#list').addEventListener('click',e=>{
+  const ed=e.target.closest('[data-edit]');
+  if(ed){e.stopPropagation();openSheet(ed.dataset.edit);return}
+  if(e.target.closest('a'))return;
+  const c=e.target.closest('.card[data-id]');
+  if(c){const was=c.classList.contains('open');document.querySelectorAll('.card.open').forEach(x=>x.classList.remove('open'));if(!was)c.classList.add('open')}
+});
+$('#seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;day=b.dataset.d;render();window.scrollTo({top:$('.switch').offsetTop-0,behavior:'smooth'})});
+
+/* tabs */
+document.querySelectorAll('.bar button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.bar button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id===b.dataset.p));
+  window.scrollTo({top:0});
+});
+
+/* checklist */
+function renderChecks(){
+  $('#checks').innerHTML=CHECKS.map((c,i)=>`<div class="chk${S.c[i]?' on':''}" data-i="${i}"><i></i><span>${c}</span></div>`).join('');
+}
+$('#checks').addEventListener('click',e=>{const r=e.target.closest('.chk');if(!r)return;S.c[r.dataset.i]=!S.c[r.dataset.i];save();renderChecks()});
+
+/* ---- sheet ---- */
+let cur=null,pick=null;
+function findItem(id){return PLAN.d1.concat(PLAN.d2).find(x=>x.id===id)}
+function openSheet(id){
+  cur=findItem(id);const v=view(cur);pick=null;
+  $('#shTitle').textContent=v.tag?`${v.tag} 바꾸기`:'일정 바꾸기';
+  $('#shHint').textContent='지금: '+v.title;
+  const opts=[{title:cur.title,q:cur.q,sub:'처음 추천한 곳',base:true}].concat(cur.alts||[]);
+  $('#altWrap').style.display=opts.length>1?'':'none';
+  $('#alts').innerHTML=opts.map((a,i)=>`<button class="chip${(!S.o[id]&&a.base)||(S.o[id]&&S.o[id].title===a.title&&!S.o[id].url)?' sel':''}" data-i="${i}"><b>${esc(a.title)}</b><small>${esc(a.sub||'')}</small></button>`).join('');
+  $('#alts').onclick=e=>{const c=e.target.closest('.chip');if(!c)return;
+    document.querySelectorAll('#alts .chip').forEach(x=>x.classList.remove('sel'));c.classList.add('sel');
+    pick=opts[+c.dataset.i];$('#fName').value=pick.title;$('#paste').value='';$('#parsed').textContent='';};
+  $('#paste').value=S.o[id]&&S.o[id].url?S.o[id].url:'';
+  $('#parsed').textContent='';
+  $('#fName').value=v.title;$('#fTime').value=v.t;$('#fNote').value=S.o[id]?S.o[id].note||'':'';
+  $('#dim').classList.add('on');$('#sheet').classList.add('on');
+}
+function closeSheet(){$('#dim').classList.remove('on');$('#sheet').classList.remove('on')}
+$('#dim').onclick=closeSheet;
+
+// 카카오맵 공유 텍스트 해석: "[카카오맵] 장소명\n주소\nhttps://kko.to/..."
+function parseKakao(txt){
+  const url=(txt.match(/https?:\/\/[^\s]+/)||[])[0]||'';
+  const lines=txt.split(/\n/).map(s=>s.trim()).filter(Boolean).filter(l=>!/^https?:\/\//.test(l));
+  let name='',addr='';
+  if(lines.length){
+    name=lines[0].replace(/^\[?카카오\s?맵\]?\s*/,'').trim();
+    if(lines[1]&&/(시|군|구|면|읍|동|로|길)\s?\d*/.test(lines[1]))addr=lines[1];
+  }
+  return {url,name,addr};
+}
+$('#paste').addEventListener('input',()=>{
+  const p=parseKakao($('#paste').value);
+  document.querySelectorAll('#alts .chip').forEach(x=>x.classList.remove('sel'));pick=null;
+  if(p.name){$('#fName').value=p.name}
+  else if(p.url){$('#fName').value='';$('#fName').placeholder='장소 이름을 적어주세요'}
+  $('#parsed').textContent=p.url?('✓ 링크 인식'+(p.name?` · ${p.name}`:'')+(p.addr?` · ${p.addr}`:'')):'';
+  $('#paste').dataset.addr=p.addr||'';
+});
+
+$('#shSave').onclick=()=>{
+  const name=$('#fName').value.trim();
+  if(!name){toast('장소 이름을 적어주세요');$('#fName').focus();return}
+  const p=parseKakao($('#paste').value),note=$('#fNote').value.trim(),t=$('#fTime').value||cur.t;
+  const prev=S.o[cur.id];let o;
+  if(p.url) o={title:name,url:p.url,sub:p.addr||(prev&&prev.url===p.url?prev.sub:'카카오맵에서 가져온 곳')};
+  else if(pick&&!pick.base) o={title:name,q:pick.q,sub:pick.sub};
+  else if(!pick&&prev&&name===prev.title&&!prev.url) o={title:name,q:prev.q,sub:prev.sub};
+  else if(name===cur.title){
+    if(!note&&t===cur.t){delete S.o[cur.id];save();closeSheet();render();toast('바꿨어요');return}
+    o={title:name,q:cur.q,sub:cur.sub,base:1};
+  } else o={title:name,q:name,sub:''};
+  o.t=t;o.note=note||(o.base?cur.note||'':'');delete o.base;
+  S.o[cur.id]=o;save();closeSheet();render();toast('바꿨어요');
+};
+$('#shReset').onclick=()=>{delete S.o[cur.id];save();closeSheet();render();toast('처음 일정으로 돌렸어요')};
+
+/* share */
+$('#shareBtn').onclick=async()=>{
+  const json=JSON.stringify(S.o);
+  const b=btoa(unescape(encodeURIComponent(json))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  const url=location.origin+location.pathname+(Object.keys(S.o).length?'#s='+b:'');
+  const data={title:'쩡과 미음, 1박',text:'우리 영흥도 일정 🎄',url};
+  try{
+    if(navigator.share){await navigator.share(data)}
+    else{await navigator.clipboard.writeText(url);toast('링크를 복사했어요')}
+  }catch(e){}
+};
+$('#resetAll').onclick=()=>{if(confirm('바꾼 일정을 모두 처음대로 돌릴까요?')){S.o={};save();render();toast('되돌렸어요')}};
+
+/* misc */
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._);t._=setTimeout(()=>t.classList.remove('on'),1800)}
+(function dday(){
+  const n=new Date();const t=new Date(2026,11,24);n.setHours(0,0,0,0);
+  const d=Math.round((t-n)/864e5);
+  $('#dday').textContent=d>0?`D-${d}`:d===0?'오늘 출발':d===-1?'둘째 날':'다녀왔어요';
+})();
+(function snow(){
+  const w=$('#snow');let h='';
+  for(let i=0;i<22;i++){const s=2+Math.random()*3;h+=`<i style="left:${Math.random()*100}%;width:${s}px;height:${s}px;animation-duration:${6+Math.random()*8}s;animation-delay:-${Math.random()*10}s;opacity:${.25+Math.random()*.5}"></i>`}
+  w.innerHTML=h;
+})();
+render();renderChecks();
+</script>
+</body>
+</html>
