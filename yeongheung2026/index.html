@@ -41,6 +41,8 @@ button,input,textarea{font:inherit;color:inherit}
 .hero p{color:#C8CEDD;font-size:14px;margin-top:8px}
 .dday{position:absolute;right:20px;top:calc(24px + var(--safe-t));background:rgba(233,184,114,.16);
   border:1px solid rgba(233,184,114,.4);color:var(--gold);font-weight:700;font-size:13px;padding:6px 12px;border-radius:99px}
+.sync{position:absolute;right:22px;top:calc(62px + var(--safe-t));font-size:11px;color:#9FD3B5;font-weight:600}
+.sync.off{color:#A9AFBF}
 .stay{margin-top:18px;display:flex;gap:8px;flex-wrap:wrap}
 .stay span{font-size:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);
   padding:6px 11px;border-radius:99px;color:#E3E7F0}
@@ -137,10 +139,11 @@ textarea.field{resize:none;height:84px;font-size:14px}
 <header class="hero">
   <div class="snow" id="snow"></div>
   <div class="dday" id="dday">D-?</div>
+  <div class="sync" id="sync">○ 연결 중…</div>
   <div class="eyebrow">CHRISTMAS EVE · 영흥도</div>
   <h1>쩡과 미음,<br>바다 옆 하룻밤</h1>
   <p>12.24 목 – 12.25 금 · 대부도·선재도 지나 영흥도로</p>
-  <div class="stay"><span>🏡 미음펜션</span><span>입실 15:00 → 16:30쯤</span><span>퇴실 11:00</span></div>
+  <div class="stay"><span>🏡 미음펜션</span><span>입실 15:00 → 17:30쯤</span><span>퇴실 11:00</span></div>
 </header>
 
 <!-- 일정 -->
@@ -160,7 +163,7 @@ textarea.field{resize:none;height:84px;font-size:14px}
     <h3>미음펜션</h3>
     <div class="kv"><span>주소</span><span>인천 옹진군 영흥면<br>영흥북로456번길 14</span></div>
     <div class="kv"><span>입실 / 퇴실</span><span>15:00 / 11:00</span></div>
-    <div class="kv"><span>도착 약속</span><span>16:30 전후 (늦게 와달라고 하심)</span></div>
+    <div class="kv"><span>도착 약속</span><span>17:30 전후 (늦게 와달라고 하심)</span></div>
     <div class="kv"><span>바비큐</span><span>별도 (약 15,000원) · 미리 요청</span></div>
     <div class="btns"><a class="btn map" href="https://map.kakao.com/link/search/%EB%AF%B8%EC%9D%8C%ED%8E%9C%EC%85%98%20%EC%98%81%ED%9D%A5" target="_blank" rel="noopener">카카오맵에서 보기</a></div>
   </div>
@@ -184,10 +187,10 @@ textarea.field{resize:none;height:84px;font-size:14px}
       <div><b>아이폰 · 사파리</b>아래 공유 버튼 → <br>‘홈 화면에 추가’</div>
     </div>
     <div class="btns">
-      <button class="btn dark" id="shareBtn">바꾼 일정 쩡에게 보내기</button>
+      <button class="btn dark" id="shareBtn">일정 링크 보내기</button>
     </div>
     <div class="btns"><button class="btn ghost" id="resetAll">모든 교체 되돌리기</button></div>
-    <p class="tip" style="margin-top:10px">바꾼 일정은 이 폰에 저장돼요. 보내기를 누르면 바뀐 내용이 담긴 링크가 만들어지고, 카카오톡으로 보내면 쩡 폰에서도 같은 일정으로 열려요.</p>
+    <p class="tip" style="margin-top:10px">누가 바꾸든 둘 다 바로 보여요. 같은 링크만 열면 돼요. 인터넷이 안 될 때 바꾼 건 연결되면 자동으로 올라가요.</p>
   </div>
 </section>
 
@@ -228,43 +231,44 @@ const K = q => 'https://map.kakao.com/link/search/' + encodeURIComponent(q);
 
 const PLAN = {
  d1:[
-  {id:'a1',t:'08:30',k:'move',title:'집에서 출발',sub:'시화방조제 방향으로'},
-  {id:'a2',t:'10:00',k:'spot',tag:'잠깐 쉬어가기',title:'시화나래휴게소 · 달전망대',q:'시화나래휴게소',
-   sub:'방조제 위 75m 전망대, 바다 한가운데 커피 한 잔',
-   note:'전망대 10:00–20:00 (정비로 휴관할 때가 있어요)\n화장실 들르고 커피 사서 출발하기 좋아요.',
-   alts:[{title:'시화나래 조력공원',q:'시화나래조력공원',sub:'휴게소 옆 산책·포토존'}]},
+  {id:'a1',t:'08:30',k:'move',title:'집에서 출발',sub:'화성 서신면 쪽으로'},
+  {id:'a4',t:'10:30',k:'food',tag:'점심',title:'매화불낙지볶음',q:'매화불낙지볶음',url:'https://kko.to/y-IPzpvX2o',
+   sub:'경기 화성시 만세구 서신면 싸리재길 29 1층 (서신면 매화리)',
+   note:'이른 점심으로 든든하게. 여기서 전곡항·대부도까지 금방이에요.',
+   alts:[{title:'포도밭할머니칼국수 대부도본점',q:'포도밭할머니칼국수 대부도본점',sub:'통바지락 칼국수 · 10:00–20:00'},
+         {title:'삐쭉이 백합칼국수 대부본점',q:'삐쭉이백합칼국수 대부본점',sub:'백합으로 우린 국물 · 주차 넓음'},
+         {title:'대부도손칼국수',q:'대부도손칼국수',sub:'바지락손칼국수 · 10:00–19:40'}]},
   {id:'a3',t:'10:50',k:'spot',tag:'산책',title:'구봉도 낙조전망대',q:'구봉도 낙조전망대',
    sub:'대부해솔길 1코스 · 바다 위 데크길',
    note:'주차장에서 왕복 1시간 남짓. 개미허리 아치교 건너 끝까지 걸으면 바다가 탁 트여요.\n바람이 세니 목도리 필수.',
-   alts:[{title:'바다향기수목원',q:'바다향기수목원',sub:'무료 · 월요일 휴원 · 겨울 온실'},
-         {title:'방아머리해변',q:'방아머리해수욕장',sub:'대부도 들어서자마자, 가볍게'}]},
-  {id:'a4',t:'12:10',k:'food',tag:'점심',title:'포도밭할머니칼국수 대부도본점',q:'포도밭할머니칼국수 대부도본점',
-   sub:'통바지락 칼국수 · 대부도의 대표 맛',
-   note:'10:00–20:00 (마지막 주문 19:30)\n점심 피크 전에 도착하면 대기가 짧아요.',
-   alts:[{title:'삐쭉이 백합칼국수 대부본점',q:'삐쭉이백합칼국수 대부본점',sub:'백합으로 우린 국물 · 주차 넓음'},
-         {title:'대부도손칼국수',q:'대부도손칼국수',sub:'바지락손칼국수 · 10:00–19:40'},
-         {title:'대부도맛집풍경',q:'대부도맛집풍경',sub:'깐바지락 칼국수 · 반찬이 정갈'}]},
-  {id:'a5',t:'13:40',k:'spot',tag:'바닷길',title:'탄도항 · 누에섬',q:'탄도항',
+   alts:[{title:'방아머리해변',q:'방아머리해수욕장',sub:'대부도 들어서자마자, 가볍게'},
+         {title:'시화나래휴게소 · 달전망대',q:'시화나래휴게소',sub:'방조제 위 75m 전망대'}]},
+  {id:'a5',t:'12:00',k:'spot',tag:'바닷길',title:'탄도항 · 누에섬',q:'탄도항',
    sub:'풍력발전기 세 개와 바다로 난 길',
    note:'누에섬 바닷길은 썰물 때만 열려요 → 물때 확인.\n물이 차 있으면 탄도항 방파제에서 사진만 찍고 이동.',
    alts:[{title:'전곡항 마리나',q:'전곡항',sub:'요트 정박지 · 다리 건너 바로'}]},
-  {id:'a6',t:'14:50',k:'cafe',tag:'카페',title:'뻘다방',q:'뻘다방 선재도',
+  {id:'a2',t:'14:00',k:'spot',tag:'잠깐 쉬어가기',title:'바다향기수목원',q:'바다향기수목원',url:'https://kko.to/5yRnvSrzH6',
+   sub:'경기 안산시 단원구 대부황금로 399 (선감동)',
+   note:'무료 · 월요일 휴원 (24일 목요일은 OK)\n언덕 위 전망대에서 대부도 바다가 내려다보여요.',
+   alts:[{title:'시화나래휴게소 · 달전망대',q:'시화나래휴게소',sub:'방조제 위 75m 전망대'}]},
+  {id:'a6',t:'15:50',k:'cafe',tag:'카페',title:'뻘다방',q:'뻘다방 선재도',
    sub:'선재도 바다 앞 쿠바 감성 로스터리',
    note:'대표 메뉴 모히또, 커피·빵도 좋아요. 예약 없이 현장 대기.\n화요일 휴무 (24일 목요일은 OK)\n물때 맞으면 바로 앞 목섬까지 걸어가 보기.',
    alts:[{title:'목섬',q:'선재도 목섬',sub:'모래길로 이어진 작은 섬 · 물때 확인'}]},
-  {id:'a7',t:'15:50',k:'food',tag:'장보기',title:'영흥수협 수산물직판장',q:'영흥수협수산물직판장',
-   sub:'진두항 · 저녁 바비큐용 조개·회 사기',
-   note:'월요일 휴무 · 무료 주차\n조개·새우·굴 사가서 펜션 바비큐로. 회 떠가도 좋아요.',
-   alts:[{title:'한국수산 조개구이 인천영흥도점',q:'한국수산 조개구이 영흥',sub:'아예 여기서 조개구이 저녁'}]},
-  {id:'a8',t:'16:30',k:'stay',tag:'체크인',title:'미음펜션',q:'미음펜션 영흥',
-   sub:'한옥 감성 · 넓은 마당',
-   note:'늦게 와달라고 하셔서 16:30쯤 도착.\n짐 풀고 바비큐 시간 말씀드리기.',alts:[]},
+  {id:'a7',t:'17:00',k:'food',tag:'장보기',title:'영흥주안닭강정',q:'영흥주안닭강정',url:'https://kko.to/vqDz1fMGG4',
+   sub:'인천 옹진군 영흥면 선재로 338 1층 1호 (영흥면 선재리)',
+   note:'저녁 바비큐 곁들일 닭강정 포장.',
+   alts:[{title:'영흥수협 수산물직판장',q:'영흥수협수산물직판장',sub:'진두항 · 조개·회 사기 · 월요일 휴무'},
+         {title:'한국수산 조개구이 인천영흥도점',q:'한국수산 조개구이 영흥',sub:'아예 여기서 조개구이 저녁'}]},
   {id:'a9',t:'17:20',k:'spot',tag:'노을',title:'영흥도 해넘이',q:'장경리해수욕장',
    sub:'펜션 마당에서, 혹은 장경리 해변까지 5분',
    note:'오늘 일몰 17:20 무렵. 서해 노을이 가장 예쁜 시간.',
    alts:[{title:'십리포해수욕장',q:'십리포해수욕장',sub:'소사나무 숲 해변'}]},
+  {id:'a8',t:'17:30',k:'stay',tag:'체크인',title:'미음펜션',q:'미음펜션 영흥',
+   sub:'한옥 감성 · 넓은 마당',
+   note:'늦게 와달라고 하셔서 17:30쯤 도착.\n짐 풀고 바비큐 시간 말씀드리기.',alts:[]},
   {id:'a10',t:'18:30',k:'food',tag:'저녁',title:'크리스마스 이브 바비큐',q:'미음펜션 영흥',
-   sub:'직판장에서 산 조개·새우 구이',
+   sub:'펜션 마당 바비큐 + 영흥 닭강정',
    note:'케이크는 출발 전에 미리 사두면 좋아요 🎄',alts:[]}
  ],
  d2:[
@@ -280,34 +284,67 @@ const PLAN = {
          {title:'본토칼국수',q:'본토칼국수 영흥',sub:'바다향 진한 칼국수'},
          {title:'장경리 한방통닭',q:'장경리 한방통닭',sub:'해변 앞 통닭 · 색다르게'}]},
   {id:'b4',t:'13:00',k:'move',title:'영흥대교 → 선재도 → 대부도',sub:'바다 위 다리 세 번'},
-  {id:'b5',t:'13:30',k:'spot',tag:'산책',title:'바다향기수목원',q:'바다향기수목원',
-   sub:'대부도 · 무료 · 언덕 위 바다 전망',
-   note:'월요일 휴원 (25일 금요일은 OK, 공휴일 운영 확인).\n천천히 한 바퀴 1시간.',
-   alts:[{title:'구봉도 낙조전망대',q:'구봉도 낙조전망대',sub:'어제 못 갔다면'},
-         {title:'시화나래휴게소 달전망대',q:'시화나래휴게소',sub:'귀가길 마지막 바다'}]},
+  {id:'b5',t:'13:30',k:'spot',tag:'잠깐 쉬어가기',title:'시화나래휴게소 · 달전망대',q:'시화나래휴게소',
+   sub:'방조제 위 75m 전망대 · 귀가길 마지막 바다',
+   note:'전망대 10:00–20:00 (정비로 휴관할 때가 있어요)\n커피 한 잔 하고 화장실 들렀다 출발.',
+   alts:[{title:'구봉도 낙조전망대',q:'구봉도 낙조전망대',sub:'대부해솔길 1코스'},
+         {title:'전곡항 마리나',q:'전곡항',sub:'요트 정박지 산책'}]},
   {id:'b6',t:'14:40',k:'move',title:'집으로',sub:'크리스마스 오후 정체 전에 출발'}
  ]
 };
 
-const CHECKS=['크리스마스 케이크','바비큐 시간 펜션에 미리 말하기','목도리 · 장갑 · 핫팩','보조배터리','물때표 확인','고기·조개 담을 아이스백','와인 or 따뜻한 음료'];
+const CHECKS=['크리스마스 케이크','바비큐 시간 펜션에 미리 말하기','목도리 · 장갑 · 핫팩','보조배터리','물때표 확인','고기 담을 아이스백','와인 or 따뜻한 음료'];
 
 /* ---- state ---- */
-const LS='mium2612.v1';
-let S={o:{},c:{}};
+const LS='mium2612.v2';
+let S={o:{},c:{},q:[]};
 try{S=Object.assign(S,JSON.parse(localStorage.getItem(LS)||'{}'))}catch(e){}
 const save=()=>localStorage.setItem(LS,JSON.stringify(S));
+if(location.hash)history.replaceState(null,'',location.pathname+location.search);
 
-// 공유 링크로 열렸을 때
-(function(){
-  const m=location.hash.match(/#s=(.+)/);
-  if(!m)return;
+/* ---- 함께 보기 (Supabase) ---- */
+const SB='https://haimqqsulohmydranhpl.supabase.co',SBK='sb_publishable_lnzkFINUcbCTtfc1OrV7Nw_POTEYHby',TRIP='mium2612';
+const H={apikey:SBK,'Content-Type':'application/json'};
+let online=null,lastSeen=null;
+async function rpc(fn,body){
+  const r=await fetch(`${SB}/rest/v1/rpc/${fn}`,{method:'POST',headers:H,body:JSON.stringify(body)});
+  if(!r.ok)throw new Error(r.status);return r.json();
+}
+function applyRemote(d,fromOther){
+  const next=JSON.stringify({o:d.o||{},c:d.c||{}}),curr=JSON.stringify({o:S.o,c:S.c});
+  if(next===curr)return;
+  S.o=d.o||{};S.c=d.c||{};save();
+  const openId=(document.querySelector('.card.open')||{}).dataset;
+  render();renderChecks();
+  if(openId&&openId.id){const c=document.querySelector(`.card[data-id="${openId.id}"]`);c&&c.classList.add('open')}
+  if(fromOther)toast('일정이 새로 바뀌었어요 ✨');
+}
+function setOnline(v){online=v;const e=$('#sync');if(e){e.textContent=v?'● 함께 보는 중':'○ 오프라인 · 이 폰에 저장';e.classList.toggle('off',!v)}}
+async function flush(){
+  while(S.q.length){const x=S.q[0];
+    const d=await rpc(x.fn,x.body);S.q.shift();save();lastSeen=JSON.stringify(d);
+    if(!S.q.length)applyRemote(d,false);
+  }
+}
+let busy=false,again=false;
+async function pull(){
+  if(busy){again=true;return}busy=true;
   try{
-    const o=JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/-/g,'+').replace(/_/g,'/')))));
-    S.o=o||{};save();
-    history.replaceState(null,'',location.pathname+location.search);
-    setTimeout(()=>toast('공유받은 일정을 불러왔어요'),400);
-  }catch(e){}
-})();
+    await flush();
+    const r=await fetch(`${SB}/rest/v1/trip_state?id=eq.${TRIP}&select=data`,{headers:H,cache:'no-store'});
+    if(!r.ok)throw new Error(r.status);
+    const d=(await r.json())[0].data,j=JSON.stringify(d);
+    const other=lastSeen!==null&&j!==lastSeen;lastSeen=j;
+    applyRemote(d,other);setOnline(true);
+  }catch(e){setOnline(false)}
+  busy=false;if(again){again=false;pull()}
+}
+function push(fn,body){S.q.push({fn,body});save();pull()}
+const putItem=(sec,key,val)=>push('trip_patch',{p_trip:TRIP,p_section:sec,p_key:String(key),p_value:val===undefined?null:val});
+setInterval(()=>{if(!document.hidden)pull()},8000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()});
+window.addEventListener('online',pull);
+
 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -315,7 +352,7 @@ let day=(()=>{const n=new Date();return (n.getMonth()===11&&n.getDate()===25)?'d
 
 function view(it){
   const o=S.o[it.id];
-  if(!o)return Object.assign({},it,{link:K(it.q||it.title)});
+  if(!o)return Object.assign({},it,{link:it.url||K(it.q||it.title)});
   return Object.assign({},it,{title:o.title,sub:o.sub||'',note:o.note||'',t:o.t||it.t,link:o.url||K(o.q||o.title),mine:true});
 }
 
@@ -371,7 +408,7 @@ document.querySelectorAll('.bar button').forEach(b=>b.onclick=()=>{
 function renderChecks(){
   $('#checks').innerHTML=CHECKS.map((c,i)=>`<div class="chk${S.c[i]?' on':''}" data-i="${i}"><i></i><span>${c}</span></div>`).join('');
 }
-$('#checks').addEventListener('click',e=>{const r=e.target.closest('.chk');if(!r)return;S.c[r.dataset.i]=!S.c[r.dataset.i];save();renderChecks()});
+$('#checks').addEventListener('click',e=>{const r=e.target.closest('.chk');if(!r)return;S.c[r.dataset.i]=!S.c[r.dataset.i];save();renderChecks();putItem('c',r.dataset.i,S.c[r.dataset.i])});
 
 /* ---- sheet ---- */
 let cur=null,pick=null;
@@ -397,7 +434,7 @@ $('#dim').onclick=closeSheet;
 // 카카오맵 공유 텍스트 해석: "[카카오맵] 장소명\n주소\nhttps://kko.to/..."
 function parseKakao(txt){
   const url=(txt.match(/https?:\/\/[^\s]+/)||[])[0]||'';
-  const lines=txt.split(/\n/).map(s=>s.trim()).filter(Boolean).filter(l=>!/^https?:\/\//.test(l));
+  const lines=txt.split(/\n/).map(s=>s.replace(/https?:\/\/\S+/g,'').trim()).filter(Boolean);
   let name='',addr='';
   if(lines.length){
     name=lines[0].replace(/^\[?카카오\s?맵\]?\s*/,'').trim();
@@ -423,26 +460,23 @@ $('#shSave').onclick=()=>{
   else if(pick&&!pick.base) o={title:name,q:pick.q,sub:pick.sub};
   else if(!pick&&prev&&name===prev.title&&!prev.url) o={title:name,q:prev.q,sub:prev.sub};
   else if(name===cur.title){
-    if(!note&&t===cur.t){delete S.o[cur.id];save();closeSheet();render();toast('바꿨어요');return}
+    if(!note&&t===cur.t){delete S.o[cur.id];save();closeSheet();render();toast('바꿨어요');putItem('o',cur.id,null);return}
     o={title:name,q:cur.q,sub:cur.sub,base:1};
   } else o={title:name,q:name,sub:''};
   o.t=t;o.note=note||(o.base?cur.note||'':'');delete o.base;
-  S.o[cur.id]=o;save();closeSheet();render();toast('바꿨어요');
+  S.o[cur.id]=o;save();closeSheet();render();toast('바꿨어요');putItem('o',cur.id,o);
 };
-$('#shReset').onclick=()=>{delete S.o[cur.id];save();closeSheet();render();toast('처음 일정으로 돌렸어요')};
+$('#shReset').onclick=()=>{delete S.o[cur.id];save();closeSheet();render();toast('처음 일정으로 돌렸어요');putItem('o',cur.id,null)};
 
 /* share */
 $('#shareBtn').onclick=async()=>{
-  const json=JSON.stringify(S.o);
-  const b=btoa(unescape(encodeURIComponent(json))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
-  const url=location.origin+location.pathname+(Object.keys(S.o).length?'#s='+b:'');
-  const data={title:'쩡과 미음, 1박',text:'우리 영흥도 일정 🎄',url};
+  const url=location.origin+location.pathname;
   try{
-    if(navigator.share){await navigator.share(data)}
+    if(navigator.share){await navigator.share({title:'쩡과 미음, 1박',text:'우리 영흥도 일정 🎄',url})}
     else{await navigator.clipboard.writeText(url);toast('링크를 복사했어요')}
   }catch(e){}
 };
-$('#resetAll').onclick=()=>{if(confirm('바꾼 일정을 모두 처음대로 돌릴까요?')){S.o={};save();render();toast('되돌렸어요')}};
+$('#resetAll').onclick=()=>{if(confirm('바꾼 일정을 모두 처음대로 돌릴까요?')){S.o={};save();render();toast('되돌렸어요');push('trip_reset',{p_trip:TRIP})}};
 
 /* misc */
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._);t._=setTimeout(()=>t.classList.remove('on'),1800)}
@@ -456,7 +490,7 @@ function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clea
   for(let i=0;i<22;i++){const s=2+Math.random()*3;h+=`<i style="left:${Math.random()*100}%;width:${s}px;height:${s}px;animation-duration:${6+Math.random()*8}s;animation-delay:-${Math.random()*10}s;opacity:${.25+Math.random()*.5}"></i>`}
   w.innerHTML=h;
 })();
-render();renderChecks();
+render();renderChecks();pull();
 </script>
 </body>
 </html>
